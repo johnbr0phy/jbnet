@@ -73,6 +73,7 @@
   th,td{text-align:left;vertical-align:top;padding:10px 8px;border-bottom:1px solid var(--line)}
   th{color:var(--ink)}
   th:first-child{width:5em}
+  .workflow th:first-child{width:31%}
   footer{border-top:1px solid var(--line);margin-top:56px;padding-top:24px}
   @media (max-width:600px){h1{font-size:28px}}
 </style>
@@ -114,7 +115,20 @@
   <p>Those numbers are from the review run. They show fewer clues from answer length and shorter wording. They don&rsquo;t tell me learners passed more exams.</p>
 
   <h2>Make the next batch better</h2>
-  <p>Fixing one question helps whoever sees it. Putting the lesson into the workflow helps with every bank I build next. The current workflow checks for repeats and whether the correct answers cluster at one length. Reviewers still have to decide if a question is true, clear and worth asking.</p>
+  <p>Here&rsquo;s what the workflow looks like now, from the first source to the last check.</p>
+  <table class="workflow">
+    <caption>How I build and check a Tigertest question bank</caption>
+    <thead><tr><th scope="col">Step</th><th scope="col">What I check</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">1. Research the exam</th><td>Start with the exam owner&rsquo;s current guide. Record what it covers and how much each topic counts. Leave out claims I can&rsquo;t verify.</td></tr>
+      <tr><th scope="row">2. Write the bank</th><td>Draft original questions, plausible wrong answers and short explanations. Link each correct answer to a source.</td></tr>
+      <tr><th scope="row">3. Check as we build</th><td>Run automatic checks for repeats, missing sources and patterns in the answer choices, such as the longest choice being right too often.</td></tr>
+      <tr><th scope="row">4. Review without the key</th><td>Give a fresh reviewer the questions without the answer key. Flag wrong keys, unclear wording and questions with two defensible answers.</td></tr>
+      <tr><th scope="row">5. Review without the question</th><td>Show another reviewer only the choices. If it can guess the answer from length or wording, rewrite the choices.</td></tr>
+      <tr><th scope="row">6. Verify and fix</th><td>Check flagged items against the source, fix them and run the checks again. Sample the sources again before release.</td></tr>
+      <tr><th scope="row">7. Feed it back</th><td>Turn repeat mistakes into a rule or an automatic check for the next batch.</td></tr>
+    </tbody>
+  </table>
   <p>There&rsquo;s one thing I haven&rsquo;t measured yet: whether the <em>first drafts</em> are getting better, or whether the review process just catches more. I&rsquo;d take the same exam briefs, run them every time I change the workflow, and score the first drafts before anyone fixes them. Right now I can show that the edits improved the banks we checked. That&rsquo;s different from proving the generator itself improved.</p>
 
   <p class="ctas"><a class="cta" href="../tigertest-million/">How Tigertest grew to 500 exams</a><a class="cta" href="https://www.tigertest.io/">Try Tigertest</a></p>
