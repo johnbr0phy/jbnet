@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How I use evals to build better Tigertest questions | John Brophy</title>
+<meta name="description" content="How blind review, answer-choice checks and source audits improved the AI-generated practice questions on Tigertest.">
+<link rel="canonical" href="https://johnbrophy.net/ai-lab/tigertest-evals/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How I use evals to build better Tigertest questions">
+<meta property="og:description" content="How blind review, answer-choice checks and source audits improved the AI-generated practice questions on Tigertest.">
+<meta property="og:url" content="https://johnbrophy.net/ai-lab/tigertest-evals/">
+<meta property="og:image" content="https://johnbrophy.net/images/johnbrophy-share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="John Brophy, alongside his name and the words Product, AI experiments, and long rides.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@johnbr0">
+<meta name="twitter:creator" content="@johnbr0">
+<meta name="twitter:title" content="How I use evals to build better Tigertest questions">
+<meta name="twitter:image" content="https://johnbrophy.net/images/johnbrophy-share.png">
+<meta name="twitter:image:alt" content="John Brophy, alongside his name and the words Product, AI experiments, and long rides.">
+<link rel="icon" href="../../favicon.ico">
+<script>
+  try{
+    var t=localStorage.getItem('jb-theme');
+    if(t==='light'||t==='dark') document.documentElement.setAttribute('data-theme',t);
+  }catch(e){}
+</script>
+<style>
+  @font-face{font-family:'Figtree';src:url('../../fonts/figtree-var.woff2') format('woff2');font-weight:300 900;font-style:normal;font-display:swap}
+  :root{--sans:'Figtree',-apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Arial,sans-serif}
+  [data-theme="light"]{color-scheme:light;--bg:#ffffff;--ink:#222222;--body:#666666;--soft:#999999;--line:#e8e8e8;--panel:#f4f4f3;--accent:#d9622b;--muted-bar:#c9c9c6}
+  [data-theme="dark"]{color-scheme:dark;--bg:#0B0C0D;--ink:#EDEFF0;--body:#C0C5C8;--soft:#A3A9AC;--line:#2E3336;--panel:#181B1C;--accent:#f0864f;--muted-bar:#4a5054}
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased}
+  a{color:var(--ink)}
+  .wrap{max-width:680px;margin:0 auto;padding:40px 16px 80px}
+  .back{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--soft);text-decoration:none}
+  .back:hover{color:var(--ink)}
+  h1{font-size:34px;line-height:1.2;letter-spacing:-.01em;margin:28px 0 10px;font-weight:800}
+  .date{font-size:13px;color:var(--soft);margin:0 0 28px}
+  h2{font-size:22px;line-height:1.3;margin:44px 0 14px;font-weight:700}
+  h3{font-size:16px;margin:28px 0 8px;font-weight:700}
+  p{color:var(--body);margin:0 0 18px}
+  strong{color:var(--ink)}
+  figure{margin:28px 0}
+  figure img{width:100%;height:auto;display:block;border-radius:6px}
+  figure.banner img{background:#fff;padding:5% 6%;border-radius:8px}
+  figcaption{font-size:13px;color:var(--soft);margin-top:8px}
+  ol.steps{padding-left:22px;margin:0 0 18px;color:var(--body)}
+  ol.steps li{margin:0 0 10px}
+  .cta{display:inline-block;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:2px}
+  .cta:hover{color:var(--soft);border-color:var(--soft)}
+  .ctas{display:flex;flex-wrap:wrap;gap:10px 22px;margin:32px 0 0}
+  .chartfig{margin:32px 0;padding:18px 16px 14px;background:var(--panel);border-radius:8px}
+  .ctitle{margin:0 0 6px;font-size:14px;font-weight:700;color:var(--ink)}
+  .chart{width:100%;height:auto;display:block;font-family:var(--sans)}
+  .chart .bar{fill:var(--muted-bar)}
+  .chart .bar.hi{fill:var(--accent)}
+  .chart .bar.partial{opacity:.85}
+  .chart .val{font-size:13px;fill:var(--soft)}
+  .chart .val.strong{fill:var(--ink);font-weight:700}
+  .chart .lab{font-size:13px;fill:var(--soft)}
+  .chart .axis{stroke:var(--line);stroke-width:1}
+  .chart .marker{stroke:var(--accent);stroke-width:1.5;stroke-dasharray:4 4}
+  .chart .mlab{font-size:13px;font-weight:700;fill:var(--accent)}
+  .chartfig figcaption{margin-top:10px}
+  @media (max-width:600px){.chart .val,.chart .lab,.chart .mlab{font-size:16px}}
+  footer{border-top:1px solid var(--line);margin-top:56px;padding-top:24px}
+  @media (max-width:600px){h1{font-size:28px}}
+</style>
+<meta property="article:published_time" content="2026-12-01">
+<meta name="twitter:description" content="How blind review, answer-choice checks and source audits improved the AI-generated practice questions on Tigertest.">
+</head>
+<body>
+<main class="wrap">
+  <a class="back" href="../../#ai">&larr; AI Lab</a>
+  <h1>How I use evals to build better Tigertest questions</h1>
+  <p class="date"><time datetime="2026-12-01">December 1, 2026</time></p>
+
+  <p>I was talking about AI evals this morning and realised I&rsquo;d been building them into <a href="https://www.tigertest.io/">Tigertest</a> without calling them that. One of my favourites is simple: hide the question and see if you can still pick the right answer.</p>
+  <p>Tigertest started as a New Jersey DMV practice test I built for myself. In October, I used Claude Code to build a histology exam from a train seat. It wrote 200 questions against the official exam outline. By November, <a href="../tigertest-million/">Tigertest had 500 exams</a>. I hadn&rsquo;t sat most of them. I needed a better way to tell whether the questions were good.</p>
+
+  <h2>Hide the answer, then hide the question</h2>
+  <p>First I give a separate reviewer the question without the answer key. It picks an answer and explains why. If it picks something different, I have a question to investigate. Even if it agrees, it can still flag a second defensible answer or a missing detail. That happened in a real estate question about valuation: two options could be right.</p>
+  <p>Then I do the opposite. The reviewer sees the four choices without the question. If the correct one is always the longest, or the only one that sounds like it came from a textbook, a learner can spot it without knowing the subject. I want the wrong answers to sound like mistakes a learner might actually make.</p>
+  <p>Sources are a separate check. I now require a source tag on each question in the fast-build workflow. A tag gives the reviewer somewhere to look; it doesn&rsquo;t prove the answer is right. In a recent batch of 1,600 questions, a second full review found 59 more issues after the earlier passes. It caught a wrong answer key about when Singapore&rsquo;s CareShield Life began, and two futures exam questions based on an outdated record-keeping rule.</p>
+
+  <h2>What got better</h2>
+  <p>I ran a simple test on a set of real estate and insurance banks: how well could you score by always choosing an answer of a particular length rank, like the longest or second-longest?</p>
+  <p>Before the edits, that strategy could score above 40% on <strong>15 of 46 full exams</strong> and <strong>56 of 138 short forms</strong>. After the edits, none of those forms crossed 40%. On the California real estate bank, the median question went from 27 words to 18. Reviewers answered the rewrites with the keys hidden to check that the shorter wording still worked.</p>
+  <p>Those numbers are from the review run. They tell me the edited questions were harder to game and quicker to read. They don&rsquo;t tell me learners passed more exams.</p>
+
+  <h2>Make the next batch better</h2>
+  <p>Fixing one question helps whoever sees it. Putting the lesson into the workflow helps with every bank I build next. The current workflow checks for repeats and whether the correct answers cluster at one length. Reviewers still have to decide if a question is true, clear and worth asking.</p>
+  <p>There&rsquo;s one thing I haven&rsquo;t measured yet: whether the <em>first drafts</em> are getting better, or whether the review process just catches more. I&rsquo;d take the same exam briefs, run them every time I change the workflow, and score the first drafts before anyone fixes them. Right now I can show that the edits improved the banks we checked. That&rsquo;s different from proving the generator itself improved.</p>
+
+  <p class="ctas"><a class="cta" href="../tigertest-million/">How Tigertest grew to 500 exams</a><a class="cta" href="https://www.tigertest.io/">Try Tigertest</a></p>
+
+  <footer><a class="back" href="../../#ai">&larr; More from the AI Lab</a></footer>
+</main>
+</body>
+</html>
