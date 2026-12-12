@@ -197,6 +197,10 @@
   .post .pair a:hover{opacity:.92}
   .post .yt img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
   .post .yt .cta{margin-top:10px}
+  .post ul.list{font-size:13px;color:var(--body);margin:0 0 18px;padding-left:18px}
+  .post ul.list li{margin:0 0 6px}
+  .post .badge{float:right;width:min(40%,220px);box-sizing:border-box;margin:6px 0 16px 26px;padding:16px 20px;background:#000;border-radius:6px}
+  .post .badge img{display:block;width:100%;height:auto}
   .post .ctas{margin:0 0 18px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:baseline}
   .post .ctas .cta{margin-top:0}
   .su-carousel{clear:both;margin:8px 0 26px}
@@ -325,6 +329,7 @@
     .adv-side{flex:none;margin-left:0;position:static;max-height:none;overflow:visible}
     .post{scroll-margin-top:88px}
     .post img.photo,.post video.photo,.post a.photo,.post .yt,.post .pair{float:none;width:100%;margin:6px 0 14px}
+    .post .badge{float:none;width:180px;margin:6px 0 14px}
     .gallery .frame{height:60vh}
   }
 </style>
@@ -582,6 +587,30 @@
         </details>
       </aside>
       <div class="posts">
+        <article class="post" id="post-starlink-flight">
+          <h2>Best office I&rsquo;ve ever had is at 35,000 feet</h2>
+          <p class="date">December 12, 2026</p>
+          <div class="badge"><img src="images/ai-creations/starlink-logo-white.png" alt="Starlink" width="612" height="101"></div>
+          <p>My Virgin Atlantic flight home from London had Starlink. It was so fast I forgot I was on a plane. So I worked on <a href="https://www.tigertest.io/" target="_blank" rel="noopener">Tigertest</a> the whole way.</p>
+          <p>Here&rsquo;s what shipped before wheels down:</p>
+          <ul class="list">
+            <li><b>Notary</b> practice tests for 27 states. This morning it was 2.</li>
+            <li><b>Real estate</b> for 28 states, up from 20.</li>
+            <li><b>CNA</b> for 13 states. Brand new today.</li>
+            <li><b>A state picker</b> on every licensing exam. It lists the states we have, then &ldquo;Other states&rdquo;.</li>
+            <li><b>21 new exams</b>, including AZ&#8209;305, PLAB 1, IMA CMA Part 1, CLEP College Algebra, Terraform Associate, the Canadian Investment Funds Course and the NSW heavy rigid licence.</li>
+            <li><b>A safety check.</b> Two builds grabbed the same question IDs today. Now the tests fail if that ever happens again.</li>
+          </ul>
+          <p>The flight in numbers, counted at 1:18pm Pacific:</p>
+          <ul class="list">
+            <li>32 pull requests merged, 37 opened</li>
+            <li>88 commits on main</li>
+            <li>365,672 lines added, 7,266 removed</li>
+            <li>311,245 lines of exam questions, 33,471 of code, 12,281 of docs and 8,675 of tests</li>
+          </ul>
+          <p>I described what I wanted. Claude Code did the building. Shipped more before wheels down than most weeks at a desk.</p>
+          <p class="ctas"><a class="cta" href="https://www.tigertest.io/" target="_blank" rel="noopener">Try Tigertest</a></p>
+        </article>
         <article class="post" id="post-tigertest-million">
           <h2>1,000,000 questions answered. 500 exams.</h2>
           <p class="date">November 20, 2026</p>
