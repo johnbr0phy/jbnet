@@ -199,8 +199,11 @@
   .post .yt .cta{margin-top:10px}
   .post ul.list{font-size:13px;color:var(--body);margin:0 0 18px;padding-left:18px}
   .post ul.list li{margin:0 0 6px}
-  .post .badge{float:right;width:min(40%,220px);box-sizing:border-box;margin:6px 0 16px 26px;padding:16px 20px;background:#000;border-radius:6px}
-  .post .badge img{display:block;width:100%;height:auto}
+  .post .badge{display:flex;align-items:center;justify-content:center;gap:28px;box-sizing:border-box;width:100%;margin:6px 0 18px;padding:24px 28px;background:#000;border-radius:6px}
+  .post .badge img{display:block;height:auto}
+  .post .badge .sl{width:min(52%,300px)}
+  .post .badge .va{width:54px;height:54px}
+  .post .badge .x{align-self:stretch;width:1px;background:rgba(255,255,255,.3)}
   .post .ctas{margin:0 0 18px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:baseline}
   .post .ctas .cta{margin-top:0}
   .su-carousel{clear:both;margin:8px 0 26px}
@@ -329,7 +332,8 @@
     .adv-side{flex:none;margin-left:0;position:static;max-height:none;overflow:visible}
     .post{scroll-margin-top:88px}
     .post img.photo,.post video.photo,.post a.photo,.post .yt,.post .pair{float:none;width:100%;margin:6px 0 14px}
-    .post .badge{float:none;width:180px;margin:6px 0 14px}
+    .post .badge{gap:18px;padding:18px 20px;margin:6px 0 14px}
+    .post .badge .va{width:40px;height:40px}
     .gallery .frame{height:60vh}
   }
 </style>
@@ -590,17 +594,8 @@
         <article class="post" id="post-starlink-flight">
           <h2>32 PRs merged at 35,000 feet</h2>
           <p class="date">December 12, 2026</p>
-          <div class="badge"><img src="images/ai-creations/starlink-logo-white.png" alt="Starlink" width="612" height="101"></div>
+          <div class="badge"><img class="sl" src="images/ai-creations/starlink-logo-white.png" alt="Starlink" width="612" height="101"><span class="x" aria-hidden="true"></span><img class="va" src="images/ai-creations/virgin-atlantic-logo-white.svg" alt="Virgin Atlantic" width="54" height="54"></div>
           <p>My Virgin Atlantic flight home from London had Starlink. It was so fast I forgot I was on a plane. So I worked on <a href="https://www.tigertest.io/" target="_blank" rel="noopener">Tigertest</a> the whole way.</p>
-          <p>Here&rsquo;s what shipped before wheels down:</p>
-          <ul class="list">
-            <li><b>Notary</b> practice tests for 27 states. This morning it was 2.</li>
-            <li><b>Real estate</b> for 28 states, up from 20.</li>
-            <li><b>CNA</b> for 13 states. Brand new today.</li>
-            <li><b>A state picker</b> on every licensing exam. It lists the states we have, then &ldquo;Other states&rdquo;.</li>
-            <li><b>21 new exams</b>, including AZ&#8209;305, PLAB 1, IMA CMA Part 1, CLEP College Algebra, Terraform Associate, the Canadian Investment Funds Course and the NSW heavy rigid licence.</li>
-            <li><b>A safety check.</b> Two builds grabbed the same question IDs today. Now the tests fail if that ever happens again.</li>
-          </ul>
           <p>The flight in numbers, counted at 1:21pm Pacific:</p>
           <ul class="list">
             <li>32 pull requests merged, 37 opened</li>
@@ -608,6 +603,7 @@
             <li>365,672 lines added, 7,266 removed</li>
             <li>311,245 lines of exam questions, 33,471 of code, 12,281 of docs and 8,675 of tests</li>
           </ul>
+          <p>What shipped: notary practice tests now cover 27 states, up from 2 this morning. Real estate covers 28, up from 20. CNA is new, with 13. Every licensing exam got a state picker. 21 new exams landed, from AZ&#8209;305 to the NSW heavy rigid licence. And the tests now fail if two builds ever grab the same question IDs.</p>
           <p>I described what I wanted. Claude Code did the building. Shipped more before wheels down than most weeks at a desk.</p>
           <p>A transatlantic flight with Starlink is the best design sprint I&rsquo;ve ever run. Fixed timebox, zero meetings, and a hard deadline called landing.</p>
           <p class="ctas"><a class="cta" href="https://www.tigertest.io/" target="_blank" rel="noopener">Try Tigertest</a></p>
